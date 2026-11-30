@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grovy Graduation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..800&family=Dancing+Script:wght@700&family=Geist:wght@300;400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, youthful, a little techy — like the reference: black stage, one red light.
+   IDEA: a curved wall of graduation prints lit by a single green spotlight in a dark studio.
+   PICTURE: concave 3D carousel of portrait cards (halftone → colour), neon split on the centre card.
+   COLOUR and TYPE: black ground in both themes, white ink, elegant crimson accent, red and wine tones inside the photos; Archivo wide bold display + Geist body.
+   LAYOUT: centred hero over the carousel, then views for Galeri, Harga, Booking switched by hash. */
+:root{color-scheme:dark;--bg:#050505;--ink:#f3f3f1;--mut:#8d8d8a;--line:#222;--card:#0d0d0d;--neon:#e3263f;--neon2:#ff8a96;--s:150px;--px:'Archivo','Geist',system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Geist',system-ui,sans-serif;font-weight:300;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--px);font-weight:700;font-stretch:125%;letter-spacing:-.035em;line-height:1.02;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.78);backdrop-filter:blur(12px);border-bottom:1px solid #151515}
+.nav{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.brand{font-family:var(--px);font-weight:800;font-stretch:125%;letter-spacing:-.03em;font-size:22px;text-decoration:none;display:flex;align-items:baseline;gap:6px}
+.brand i{font-style:normal;color:var(--neon)}
+.brand small{font:400 13px 'Geist',sans-serif;color:var(--mut)}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.links a{text-decoration:none;color:var(--mut);padding:10px 14px;border-radius:999px;white-space:nowrap;font-weight:400;font-size:15px}
+.links a:hover{color:var(--ink)}
+.links a[aria-current]{color:var(--ink);background:#151515}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 24px;border-radius:999px;border:1px solid #2c2c2c;background:#0a0a0a;color:var(--ink);font:400 16px 'Geist',sans-serif;text-decoration:none;cursor:pointer;position:relative;transition:border-color .2s,box-shadow .2s}
+.btn::before{content:"";position:absolute;left:22%;right:22%;top:-1px;height:1px;background:var(--neon);box-shadow:0 0 12px 2px var(--neon);opacity:.9}
+.btn:hover{border-color:#5a1a22;box-shadow:0 0 28px -6px rgba(227,38,63,.45)}
+.btn.solid{background:var(--neon);color:#fff;border-color:var(--neon);font-weight:500}
+.btn.solid::before{display:none}
+.btn:focus-visible,.links a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible,.tile:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+.view{display:none}.view.on{display:block}
+/* hero */
+.hero{text-align:center;padding:clamp(48px,8vw,96px) 0 0;position:relative}
+.hero h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.01em}
+.hero p{color:var(--mut);max-width:520px;margin:18px auto 30px;font-size:17px}
+.stage{position:relative;height:calc(var(--s)*2.25);margin-top:clamp(20px,4vw,40px);perspective:1300px;overflow:hidden}
+.stage::before{content:"";position:absolute;left:50%;top:42%;width:min(720px,90vw);height:70%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(227,38,63,.38),rgba(227,38,63,.08) 55%,transparent);pointer-events:none}
+.c{position:absolute;left:50%;top:50%;width:calc(var(--s)*.98);aspect-ratio:200/280;margin:calc(var(--s)*-.69) 0 0 calc(var(--s)*-.49);border-radius:14px;overflow:hidden;transform-style:preserve-3d;
+  transform:translateX(calc(var(--d)*var(--s)*1.04 + var(--d)*var(--a)*var(--s)*.06)) translateY(calc(var(--a)*var(--s)*-.06)) rotateY(calc(var(--d)*-17deg)) scale(calc(1 + var(--a)*.12));
+  box-shadow:0 30px 60px -20px #000;animation:rise 1s ease both;will-change:transform}
+.c svg,.tile svg,.lb svg{display:block;width:100%;height:100%}
+@keyframes rise{from{opacity:0}}
+.stage{cursor:grab;touch-action:pan-y}.stage.drag{cursor:grabbing}
+
+.beam{animation:beam 3.2s ease-in-out infinite}
+@keyframes beam{50%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.c,.beam{animation:none}}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding:clamp(36px,5vw,64px) 0;text-align:center}
+.feat h3{font-size:22px;margin-bottom:10px}
+.feat p{color:var(--mut);font-size:15px;margin:0 auto;max-width:300px}
+.steps{border-top:1px solid var(--line);padding:clamp(40px,6vw,80px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:start}
+.steps h2,.head h2{font-size:clamp(32px,4vw,46px)}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.steps b{font-family:var(--px);font-weight:800;font-stretch:125%;font-size:28px;color:var(--neon);line-height:1}
+.steps strong{display:block;font-weight:500;font-size:17px}
+.steps span{color:var(--mut);font-size:15px}
+.cta{margin:0 0 72px;border:1px solid #2e1015;border-radius:24px;padding:clamp(28px,4vw,48px);display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:radial-gradient(600px 200px at 85% 120%,rgba(227,38,63,.22),transparent),#0a0606}
+.cta h2{font-size:clamp(28px,3.4vw,40px)}
+/* generic page head */
+.head{padding:clamp(44px,6vw,80px) 0 28px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.head p{color:var(--mut);margin:12px 0 0;max-width:560px}
+.note{color:#6c6c69;font-size:13px}
+/* portfolio field (motion ref: floating cards + script marquee + 3D ribbon) */
+.field{position:relative;height:max(600px,calc(100svh - 64px));overflow:hidden;background:radial-gradient(900px 520px at 50% 56%,rgba(140,10,30,.38),transparent 70%),#050505;--mx:0;--my:0;--u:clamp(.6px,calc(100vw / 1280),1px)}
+.fhead{position:absolute;top:28px;left:max(5vw,16px);z-index:40;pointer-events:none;max-width:420px}
+.fhead h2{font-size:clamp(30px,3.6vw,44px)}
+.fhead p{color:var(--mut);margin:10px 0 0;font-size:15px}
+.fnote{position:absolute;bottom:18px;left:max(5vw,16px);right:max(5vw,16px);z-index:40;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#77706e;pointer-events:none}
+.mq{position:absolute;left:0;top:50%;transform:translateY(-52%);z-index:5;white-space:nowrap;pointer-events:none}
+.mq>div,.amq>div{display:inline-flex;animation:mq 38s linear infinite}
+.mq span,.amq span{font:700 clamp(84px,14vw,210px)/1.1 'Dancing Script',cursive;padding-right:.3em}
+.mq span{color:#f6eee9;text-shadow:-3px 0 rgba(255,40,70,.85),3px 0 rgba(110,0,20,.95)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.pc{position:absolute;width:calc(var(--w) * 170 * var(--u));aspect-ratio:1 / var(--ar);padding:0;border:0;background:none;cursor:pointer;color:inherit;
+  transform:translate(-50%,-50%) translate(calc(var(--mx) * var(--d) * -38px),calc(var(--my) * var(--d) * -26px));transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .4s;
+  filter:blur(calc((1 - var(--d)) * 2.4px)) brightness(calc(.5 + .5 * var(--d)))}
+.pc::before{content:"";position:absolute;inset:-70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,80,96,.75),rgba(170,10,32,.4) 55%,transparent);opacity:0;transform:scale(.6);transition:opacity .45s,transform .6s}
+.pcf{display:block;width:100%;height:100%;perspective:900px;animation:float var(--dur) ease-in-out var(--del) infinite alternate}
+@keyframes float{from{transform:translateY(-9px) rotate(-1.2deg)}to{transform:translateY(11px) rotate(1.2deg)}}
+.p3{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.pci{display:block;width:100%;height:100%;border-radius:12px;overflow:hidden;box-shadow:0 22px 44px -18px #000}
+.pc:hover,.pc:focus-visible{z-index:30!important;filter:none}
+.pc:hover::before,.pc:focus-visible::before{opacity:1;transform:scale(1)}
+.pc:hover .p3,.pc:focus-visible .p3{transform:scale(1.42)}
+.pc:focus-visible{outline:none}.pc:focus-visible .pci{outline:2px solid #fff;outline-offset:3px}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:rotateZ(-15deg) rotateX(-13deg);pointer-events:none;opacity:0;transition:opacity .35s}
+.ring.on{opacity:1}
+.spin{position:absolute;transform-style:preserve-3d;animation:spin 10s linear infinite}
+@keyframes spin{to{transform:rotateY(-360deg)}}
+.pn{position:absolute;left:0;top:-14px;height:28px;overflow:hidden;background:rgba(255,243,243,.92)}
+.rl{position:absolute;top:0;height:28px;display:flex;align-items:center;white-space:nowrap}
+.rl i{font:400 12px 'Geist',sans-serif;font-style:normal;color:#8f0f24;border:1px solid rgba(143,15,36,.45);border-radius:999px;padding:1px 11px;margin:0 7px}
+.flyer{position:fixed;z-index:70;border-radius:12px;overflow:hidden;pointer-events:none}
+.flyer svg{display:block;width:100%;height:100%}
+/* loader */
+.loader{position:fixed;inset:0;z-index:90;background:#050505;display:none;place-items:center;transition:transform 1s cubic-bezier(.75,0,.2,1),border-radius 1s cubic-bezier(.75,0,.2,1)}
+.loader.on{display:grid}
+.loader div{position:relative;text-align:center}
+.loader b{font:italic 400 clamp(64px,10vw,124px)/1 'Playfair Display',serif;color:#f4ece7}
+.loader svg{position:absolute;left:50%;top:-52px;width:44px;height:44px;margin-left:-22px;transform:scale(0) rotate(-90deg);transition:transform .6s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 0 10px #ff3b52) drop-shadow(0 0 22px rgba(255,59,82,.6))}
+.loader.star svg{transform:scale(1) rotate(0)}
+.loader.out{transform:translateY(-112%);border-radius:0 0 50% 50% / 0 0 22vh 22vh}
+/* album */
+.album{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;color:#fff}
+.album.on{display:block;animation:ain .55s ease both}
+.album.leaving{animation:aout .42s ease both}
+@keyframes ain{from{opacity:0;filter:blur(20px)}}
+@keyframes aout{to{opacity:0;filter:blur(26px)}}
+.album::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 50%,transparent 40%,rgba(0,0,0,.45));pointer-events:none}
+.amq{position:absolute;left:0;top:50%;transform:translateY(-55%);white-space:nowrap;pointer-events:none}
+.amq>div{animation-duration:46s}
+.amq span{color:rgba(18,2,5,.88);text-shadow:-3px 0 rgba(255,90,110,.55),3px 0 rgba(60,0,10,.6)}
+.atop{position:absolute;top:18px;left:max(5vw,16px);right:max(5vw,16px);display:flex;justify-content:space-between;gap:12px;z-index:3}
+.arow{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);--h:min(48vh,400px);height:var(--h);display:flex;gap:16px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:0 6vw;z-index:2}
+.arow::-webkit-scrollbar{display:none}
+.ai{flex:none;height:100%;width:calc(var(--h) * .75);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.7);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.ai.on{width:min(calc(var(--h) * 1.5),86vw)}
+.ai svg{display:block;width:100%;height:100%}
+.ai:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.abot{position:absolute;bottom:22px;left:max(5vw,16px);right:max(5vw,16px);display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;z-index:3}
+.abot h3{font-size:clamp(26px,3.4vw,40px)}
+.abot p{margin:6px 0 0;color:rgba(255,235,235,.75);font-size:15px}
+.abot .acts .btn{min-width:46px;justify-content:center;padding:0 16px}
+/* custom cursor */
+.cur{position:fixed;left:0;top:0;z-index:95;pointer-events:none;display:none}
+.curon .cur.in{display:block}
+.cur i{position:absolute;width:16px;height:16px;margin:-8px;border-radius:50%;background:#fff;mix-blend-mode:difference;transition:width .35s,height .35s,margin .35s,background .35s}
+.cur span{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:500;color:#fff;opacity:0;transition:opacity .25s;white-space:nowrap}
+.cur.big i{width:84px;height:84px;margin:-42px;background:var(--neon);mix-blend-mode:normal;box-shadow:0 0 30px rgba(227,38,63,.6)}
+.cur.big span{opacity:1}
+.curon .field,.curon .field *,.curon .album,.curon .album *{cursor:none}
+@media(prefers-reduced-motion:reduce){.mq>div,.amq>div,.pcf,.spin{animation:none}}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.plan{border:1px solid var(--line);border-radius:20px;padding:26px 22px;background:var(--card);display:flex;flex-direction:column;gap:16px;position:relative}
+.plan.hot{border-color:#7a1a26;box-shadow:0 0 0 1px #7a1a26,0 0 60px -20px rgba(227,38,63,.55)}
+.plan .sub{margin:6px 0 0;color:var(--mut);font-size:14px}
+.terms{margin:0;padding-left:20px;display:grid;gap:12px;color:#d0cbc9;font-size:15px}.terms li::marker{color:var(--neon);font-weight:500}
+.plan .tag{position:absolute;top:-12px;left:22px;background:var(--neon);color:#fff;font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px}
+.plan h3{font-size:20px}
+.plan .pr{font-weight:600;font-size:32px;letter-spacing:-.02em;white-space:nowrap}
+.plan .pr small{font:300 15px 'Geist',sans-serif;color:var(--mut)}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:15px;flex:1}
+.plan li{padding-left:22px;position:relative}
+.plan li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:2px;background:var(--neon)}
+.plan .btn{justify-content:center}
+.addons{margin:40px 0 72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px}
+.addons h3{font-size:26px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:14px 4px;border-bottom:1px solid var(--line);text-align:left;font-weight:300}
+th{color:var(--mut);font-weight:400}
+td.n{text-align:right;white-space:nowrap;font-weight:400}
+/* booking */
+.bk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;padding-bottom:72px;align-items:start}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+.f{display:grid;gap:7px}.f.w{grid-column:1/-1}
+label,.lab{font-size:14px;color:#c9c9c6;font-weight:400}
+label em{color:var(--neon);font-style:normal}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid #2a2a2a;background:#0c0c0c;color:var(--ink);font:300 16px 'Geist',sans-serif}
+textarea{min-height:96px;resize:vertical}
+input[type=date],input[type=time]{color-scheme:dark}
+.err{border-color:#ff5a5a}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ck{display:flex;gap:10px;align-items:center;min-height:48px;padding:0 14px;border:1px solid #2a2a2a;border-radius:12px;cursor:pointer;font-size:15px}
+.ck input{width:18px;min-height:18px;accent-color:var(--neon)}
+.ck:has(input:checked){border-color:#7a1a26;background:#150709}
+.sum{position:sticky;top:84px;border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--card)}
+.sum h3{font-size:22px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:15px;color:#c9c9c6}
+.row span:last-child{white-space:nowrap;color:var(--ink)}
+.tot{border-top:1px solid var(--line);margin-top:8px;padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tot b{font-weight:600;font-size:28px;letter-spacing:-.02em;color:var(--neon);white-space:nowrap}
+.done{display:none;border:1px solid #7a1a26;border-radius:20px;padding:28px;background:#100607}
+.done.on{display:block}
+.done h3{font-size:28px;margin-bottom:8px}
+.done pre{white-space:pre-wrap;font:300 14px/1.6 'Geist',sans-serif;background:#060606;border:1px solid var(--line);border-radius:12px;padding:16px;color:#d6d6d3;margin:16px 0}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+footer{border-top:1px solid #151515;padding:32px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.addons,.bk{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
+@media(max-width:600px){.feat{grid-template-columns:minmax(0,1fr);gap:28px}.plans,form,.checks{grid-template-columns:minmax(0,1fr)}.pc[data-x]{display:none}.fhead{top:20px}.fnote span:last-child{display:none}.atop .btn{padding:0 16px;font-size:15px}.nav{gap:6px;padding-block:8px}.links{margin-left:0;width:100%}.brand small{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#home">GROVY<i>.</i><small>Graduation</small></a>
+  <nav class="links" aria-label="Menu utama">
+    <a href="#home">Home</a><a href="#galeri">Result Photo</a><a href="#harga">Price List</a><a href="#booking">Booking</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="view" id="v-home">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Abadikan Hari Wisudamu<br>dengan Gaya</h1>
+      <p>Foto wisuda yang natural dan kekinian — dari sesi solo sampai bareng keluarga besar. Tinggal datang, senyum, beres.</p>
+      <a class="btn" href="#booking">Booking sesi <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="stage" id="stage" aria-label="Contoh hasil foto"></div>
+  </div>
+  <div class="wrap">
+    <div class="feat">
+      <div><h3>Sesi Santai<br>&amp; Terarah</h3><p>Diarahkan pose dari awal sampai akhir, jadi kamu nggak bingung di depan kamera.</p></div>
+      <div><h3>Banyak Konsep<br>&amp; Gaya</h3><p>Candid, formal, sampai konsep bareng squad. Tinggal pilih vibes yang kamu mau.</p></div>
+      <div><h3>File HD<br>Siap Upload</h3><p>Hasil edit dikirim dalam resolusi tinggi, siap buat feed, story, atau dicetak.</p></div>
+    </div>
+    <div class="steps">
+      <div><h2>Booking cuma 3 langkah</h2><p class="note" style="margin-top:14px;font-size:15px;color:var(--mut)">Slot di hari wisuda cepat penuh — amankan jadwalmu dari sekarang.</p></div>
+      <ol>
+        <li><b>1</b><div><strong>Pilih paket</strong><span>Cek price list, sesuaikan sama jumlah orang dan durasi.</span></div></li>
+        <li><b>2</b><div><strong>Isi form booking</strong><span>Tanggal, jam, dan lokasi — detailnya langsung terkirim ke WhatsApp kami.</span></div></li>
+        <li><b>3</b><div><strong>DP 30% &amp; sesi foto</strong><span>Bayar DP untuk konfirmasi jadwal, sisanya dibayar setelah sesi selesai.</span></div></li>
+      </ol>
+    </div>
+    <div class="cta"><h2>Siap pakai toga?<br>Yuk kunci jadwalnya.</h2><a class="btn solid" href="#booking">Isi form booking →</a></div>
+  </div>
+</section>
+
+<section class="view" id="v-galeri">
+  <div class="field" id="field">
+    <div class="fhead"><h2>Result Photo</h2><p>Arahkan kursor ke foto, klik untuk membuka albumnya.</p></div>
+    <div class="mq" aria-hidden="true"><div><span>abadikan momen wisudamu</span><span>abadikan momen wisudamu</span></div></div>
+    <div class="fnote"><span>Ilustrasi contoh — nanti diganti foto asli Grovy Graduation.</span><span>6 album · Solo, Squad, Keluarga, Candid, Studio, Monokrom</span></div>
+  </div>
+</section>
+
+<section class="view" id="v-harga"><div class="wrap">
+  <div class="head"><div><h2>Price List</h2><p>Semua paket sudah termasuk pengarahan gaya dan unlimited photo. Hasil edit dikirim via Google Drive.</p></div>
+    <span class="note">Pricelist Juli 2026</span></div>
+  <div class="plans" id="plans"></div>
+  <div class="addons">
+    <div><h3>Term &amp; Condition</h3><p style="color:var(--mut);margin:10px 0 0">Mohon dibaca sebelum booking.</p></div>
+    <ol class="terms" id="terms"></ol>
+  </div>
+</div></section>
+
+<section class="view" id="v-booking"><div class="wrap">
+  <div class="head"><div><h2>Form Booking</h2><p>Isi data di bawah, nanti langsung terkirim ke WhatsApp kami di <b style="font-weight:500;color:var(--ink)">0898-6922-626</b>. Jadwal terkonfirmasi setelah DP 30%.</p></div></div>
+  <div class="bk">
+    <div>
+      <form id="form" novalidate>
+        <div class="f"><label for="nama">Nama lengkap <em>*</em></label><input id="nama" name="nama" autocomplete="name" required></div>
+        <div class="f"><label for="wa">No. WhatsApp <em>*</em></label><input id="wa" name="wa" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx" required></div>
+        <div class="f w"><label for="kampus">Kampus &amp; fakultas <em>*</em></label><input id="kampus" name="kampus" required></div>
+        <div class="f"><label for="tgl">Tanggal wisuda <em>*</em></label><input id="tgl" name="tgl" type="date" required><small class="note">Booking maksimal H-5 sebelum sesi.</small></div>
+        <div class="f"><label for="jam">Jam mulai <em>*</em></label><input id="jam" name="jam" type="time" required></div>
+        <div class="f w"><label for="lok">Lokasi foto <em>*</em></label><input id="lok" name="lok" placeholder="Area kampus, gedung wisuda, atau taman" required></div>
+        <div class="f"><label for="paket">Paket <em>*</em></label><select id="paket" name="paket" required></select></div>
+        <div class="f"><label for="org">Jumlah wisudawan <em>*</em></label><input id="org" name="org" type="number" min="1" max="40" value="1" required></div>
+                <div class="f w"><label for="cat">Catatan</label><textarea id="cat" name="cat" placeholder="Konsep yang diinginkan, warna toga, dll."></textarea></div>
+        <div class="f w"><button class="btn solid" type="submit" style="justify-content:center">Lanjut kirim ke WhatsApp →</button></div>
+      </form>
+      <div class="done" id="done" aria-live="polite">
+        <h3>Lanjut di WhatsApp ✓</h3>
+        <p style="color:var(--mut);margin:0">WhatsApp akan terbuka dengan pesan booking yang sudah terisi. Kalau belum terbuka, tekan tombol di bawah atau chat langsung ke 0898-6922-626.</p>
+        <pre id="msg"></pre>
+        <div class="acts"><a class="btn solid" id="walink" href="#" target="_blank" rel="noopener">Kirim via WhatsApp</a><button class="btn" type="button" id="copy">Salin detail</button><button class="btn" type="button" id="edit">Ubah data</button></div>
+      </div>
+    </div>
+    <aside class="sum"><h3>Estimasi biaya</h3><div id="rows"></div>
+      <div class="tot"><span>Total</span><b id="total">Rp 0</b></div>
+      <div class="row" style="padding-top:12px"><span>DP 30% untuk konfirmasi jadwal</span><span id="dp">Rp 0</span></div>
+    </aside>
+  </div>
+</div></section>
+</main>
+
+<div class="loader" id="loader" aria-hidden="true"><div><b id="cnt">1</b></div></div>
+<div class="album" id="album" role="dialog" aria-modal="true" aria-labelledby="atitle">
+  <div class="amq" aria-hidden="true"><div id="amq"></div></div>
+  <div class="atop"><button class="btn" type="button" id="aback">← Kembali</button><a class="btn" href="#booking" id="asame">Mau foto kayak gini</a></div>
+  <div class="arow" id="arow"></div>
+  <div class="abot"><div><h3 id="atitle"></h3><p id="ameta"></p></div><span class="acts"><button class="btn" type="button" id="aprev" aria-label="Foto sebelumnya">←</button><button class="btn" type="button" id="anext" aria-label="Foto berikutnya">→</button></span></div>
+</div>
+<div class="cur" id="cur" aria-hidden="true"><i></i><span>Lihat</span></div>
+
+<footer><div class="wrap"><span>© 2026 Grovy Graduation · Fotografer wisuda</span><span><a href="https://instagram.com/grovymore.graduation" target="_blank" rel="noopener">@grovymore.graduation</a> · <a href="https://wa.me/628986922626" target="_blank" rel="noopener">WhatsApp 0898-6922-626</a></span></div></footer>
+
+<script>
+{
+const WA_NUMBER = '628986922626'; // 0898-6922-626
+const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+/* ---------- illustrated portrait cards ---------- */
+const T = {
+  mono:{bg:['#ecebea','#3d3c3c'],skin:'#a3a2a1',hair:'#1c1c1c',robe:'#161616',acc:'#d8d6d6',dots:.5},
+  crimson:{bg:['#ff5f6f','#8a0a1f'],skin:'#c98a63',hair:'#1a0a0b',robe:'#14080a',acc:'#fff1f1'},
+  rose:{bg:['#ffb8c1','#d42a44'],skin:'#b97958',hair:'#120b0c',robe:'#160a0c',acc:'#7a0018'},
+  pearl:{bg:['#f5f0ef','#bcaaac'],skin:'#c79072',hair:'#191919',robe:'#1c1617',acc:'#c8102e'},
+  wine:{bg:['#b0183a','#2a0309'],skin:'#b6774f',hair:'#120a0a',robe:'#0e0606',acc:'#ff9aa5'},
+  night:{bg:['#2e2e2e','#090909'],skin:'#ad7656',hair:'#0b0b0b',robe:'#0a0a0a',acc:'#e3263f'}
+};
+function fig(t,o,id){
+  const hairLong = o.long ? `<path d="M73 118C68 150 70 172 80 182L88 138Z M127 118C132 150 130 172 120 182L112 138Z" fill="${t.hair}"/>` : '';
+  const face = o.visor
+    ? `<rect x="74" y="118" width="52" height="15" rx="7.5" fill="url(#${id}v)"/><path d="M80 122H118" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round"/>`
+    : `<circle cx="91" cy="127" r="2.2" fill="#111"/><circle cx="109" cy="127" r="2.2" fill="#111"/><path d="M92 142Q100 148 108 142" stroke="#3a2015" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  const caps = o.toss ? [[40,40,-20],[150,30,25],[120,60,-8]].map(([x,y,r])=>`<polygon points="${x-16},${y} ${x},${y-7} ${x+16},${y} ${x},${y+7}" fill="#141414" transform="rotate(${r} ${x} ${y})"/>`).join('') : '';
+  return `${caps}<g transform="${o.flip?'translate(200 0) scale(-1 1)':''}"><g transform="translate(${o.x||0} ${o.y||0}) scale(${o.s||1})" transform-origin="100 280">
+  <path d="M24 282C30 214 60 188 100 184C140 188 170 214 176 282Z" fill="${t.robe}"/>
+  <path d="M24 282C30 214 60 188 100 184C140 188 170 214 176 282" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/>
+  <path d="M68 194L90 282H106L82 190Z" fill="${t.acc}" opacity=".9"/>
+  <path d="M84 186L100 212L116 186" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+  ${hairLong}<rect x="90" y="148" width="20" height="40" rx="6" fill="${t.skin}" opacity=".85"/>
+  <ellipse cx="100" cy="128" rx="25" ry="30" fill="${t.skin}"/>${face}
+  <path d="M77 104V114C90 121 110 121 123 114V104Z" fill="#0e0e0e"/>
+  <polygon points="54,100 100,81 146,100 100,118" fill="#171717" stroke="#fff" stroke-opacity=".22"/>
+  <circle cx="100" cy="99" r="2.3" fill="${t.acc}"/><path d="M100 99L136 104L138 128" stroke="${t.acc}" stroke-width="2" fill="none"/><circle cx="138" cy="131" r="3.4" fill="${t.acc}"/>
+  </g></g>`;
+}
+function layer(t,o,id,k){
+  return `<rect width="200" height="280" fill="url(#${id}${k})"/>${fig(t,o,id)}`+
+    (t.dots ? `<rect width="200" height="280" fill="url(#${id}p)" opacity="${t.dots}"/>` : `<rect width="200" height="280" fill="url(#${id}l)"/>`);
+}
+let uid = 0;
+function art(kind,o={}){
+  const id = 'a'+(uid++), split = kind==='split', t = split ? T.mono : T[kind], t2 = T.crimson;
+  const g = (k,c) => `<linearGradient id="${id}${k}" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>`;
+  const defs = `<defs>${g('g',t.bg)}${g('h',t2.bg)}
+    <linearGradient id="${id}v" x1="0" x2="1"><stop offset="0" stop-color="#ffd9b0"/><stop offset=".5" stop-color="#ff5a64"/><stop offset="1" stop-color="#9e0d2a"/></linearGradient>
+    <radialGradient id="${id}l" cx=".8" cy=".1" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <pattern id="${id}p" width="3.6" height="3.6" patternUnits="userSpaceOnUse"><circle cx="1.8" cy="1.8" r="1" fill="#000"/></pattern>
+    <clipPath id="${id}c"><rect x="100" width="100" height="280"/></clipPath>
+    <filter id="${id}f" x="-5" y="-1" width="11" height="3"><feGaussianBlur stdDeviation="4"/></filter></defs>`;
+  let body = layer(t,o,id,'g');
+  if (split) body += `<g clip-path="url(#${id}c)">${layer(t2,o,id,'h')}</g>
+    <rect class="beam" x="97" width="6" height="280" fill="#ff2a45" filter="url(#${id}f)"/><rect x="99" width="2" height="280" fill="#ffd6dc"/>`;
+  return `<svg viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustrasi foto wisuda">${defs}${body}</svg>`;
+}
+
+/* ---------- home carousel: cards glide to the right ---------- */
+const reducedHome = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const deck = [['mono',{flip:1,s:1.1}],['mono',{long:1}],['night',{x:6,s:.9}],['split',{visor:1}],['pearl',{toss:1,s:.9}],['wine',{visor:1,long:1}],['rose',{visor:1,flip:1}],['crimson',{long:1}],['mono',{visor:1}],['pearl',{flip:1}]];
+const stage = $('stage');
+stage.innerHTML = deck.map(([k,o])=>`<div class="c">${art(k,o)}</div>`).join('');
+const cards = [...stage.children], NC = cards.length;
+let pos = 3, lim = 3.6, last = performance.now(), paused = false, dragX = null, dragS = 0;
+const sizeStage = () => { const w = innerWidth; lim = w < 600 ? 2.7 : 3.6; document.documentElement.style.setProperty('--s', Math.max(78, Math.min(160, w/(w<600?5.6:7.6)))+'px'); };
+function place(){
+  cards.forEach((c,i) => {
+    let d = ((i - pos) % NC + NC) % NC; if(d >= NC/2) d -= NC;
+    const a = Math.abs(d);
+    c.style.setProperty('--d', d.toFixed(3)); c.style.setProperty('--a', a.toFixed(3));
+    c.style.opacity = Math.max(0, Math.min(1, (lim - a) / .6)).toFixed(3);
+    c.style.zIndex = 20 - Math.round(a * 2);
+    const g = Math.max(0, 1 - a);
+    c.style.boxShadow = `0 0 ${50*g}px ${-10+4*g}px rgba(227,38,63,${(.65*g).toFixed(2)}),0 30px 60px -20px #000`;
+  });
+}
+function tick(t){ const dt = Math.min(.05, (t - last) / 1000); last = t;
+  if(!paused && dragX === null) pos -= dt * .28;
+  place(); requestAnimationFrame(tick); }
+stage.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse') paused = true; });
+stage.addEventListener('pointerleave', () => { paused = false; });
+stage.addEventListener('pointerdown', e => { dragX = e.clientX; dragS = pos; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('pointermove', e => { if(dragX !== null) pos = dragS - (e.clientX - dragX) / (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s')) * 1.1); });
+const endDrag = () => { dragX = null; stage.classList.remove('drag'); };
+stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
+sizeStage(); addEventListener('resize', sizeStage); place();
+if(!reducedHome) requestAnimationFrame(tick);
+
+/* ---------- portfolio: floating field ---------- */
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const VAR = [{},{flip:1},{long:1},{visor:1},{toss:1,s:.85},{s:1.22,y:34},{flip:1,long:1},{visor:1,flip:1}];
+const albums = [
+  {t:'Sore di Kampus',m:'Basic · personal portrait',pk:'basic',kinds:['crimson','mono','wine','split'],bg:['#1a0205','#8f0f24 38%','#d63a4e 52%','#5c0815 70%','#0d0103'],mq:'cahaya sore & toga'},
+  {t:'Satu Angkatan',m:'Reguler foto grup',pk:'grup-reg',kinds:['wine','pearl','crimson','night'],bg:['#120103','#6e0a1c 35%','#c42840 55%','#3a0510 75%','#080001'],mq:'satu angkatan, satu cerita'},
+  {t:'Bareng Keluarga',m:'Regular · personal & family',pk:'regular',kinds:['pearl','rose','crimson','mono'],bg:['#1c0306','#9a1a2e 40%','#e86a78 54%','#7a0f20 70%','#120103'],mq:'bangga bareng keluarga'},
+  {t:'Candid & Lepas',m:'Premium · with bestie',pk:'premium',kinds:['mono','crimson','night','rose'],bg:['#0e0102','#5a0716 40%','#b5203a 56%','#2c030b 76%','#050000'],mq:'tawa yang nggak dibuat-buat'},
+  {t:'Studio Merah',m:'Exclusive · photo + video cinematic',pk:'exc-cine',kinds:['split','wine','crimson','night'],bg:['#160103','#a3122f 42%','#ff4a5f 52%','#6b0a1c 66%','#0a0001'],mq:'merah, hitam, dan kamu'},
+  {t:'Monokrom',m:'Couple graduation',pk:'couple',kinds:['mono','night','mono','pearl'],bg:['#0b0b0b','#3a0a12 40%','#8f1c2c 54%','#1a0306 72%','#050505'],mq:'klasik tak lekang waktu'}
+];
+const spots = [[7,18,.5],[20,66,.95],[32,22,.7],[44,78,.4],[53,15,.45],[63,60,.88],[77,22,.62],[89,68,.52],[95,13,.36],[10,46,.3],[39,47,.3],[72,86,.36],[85,42,.78],[28,90,.46],[56,90,.3],[97,86,.6]];
+const field = $('field');
+const al = $('album'), row = $('arow');
+field.insertAdjacentHTML('beforeend', spots.map(([x,y,d],i)=>{
+  const ai = i % albums.length, a = albums[ai], k = a.kinds[i % a.kinds.length], o = VAR[(i*3) % VAR.length];
+  return `<button class="pc" type="button" data-a="${ai}" aria-label="Buka album ${esc(a.t)}" style="left:${x}%;top:${y}%;--d:${d};--w:${(.45+.8*d).toFixed(2)};--ar:${i%3?1.33:1.22};--dur:${6+i%5}s;--del:-${(i*.7).toFixed(1)}s;z-index:${d>=.6?8:2}"${i>=10?' data-x':''}><span class="pcf"><span class="p3"><span class="pci">${art(k,o)}</span></span></span></button>`;
+}).join(''));
+let pend = false, mx = 0, my = 0;
+field.addEventListener('pointermove', e => { const r = field.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * 2 - 1; my = (e.clientY - r.top) / r.height * 2 - 1;
+  if(!pend && !reduced){ pend = true; requestAnimationFrame(()=>{ field.style.setProperty('--mx', mx.toFixed(3)); field.style.setProperty('--my', my.toFixed(3)); pend = false; }); } });
+
+/* 3D ribbon that wraps the hovered card */
+const ring = document.createElement('span'); ring.className = 'ring';
+const words = '<i>Grovy</i><i>graduation</i><i>2026</i><i>lihat album</i>'.repeat(4);
+function wrapRing(card){
+  const w = card.offsetWidth, N = 24, r = w * .7, pw = 2 * Math.PI * r / N, L = N * pw;
+  ring.innerHTML = `<span class="spin">${Array.from({length:N},(_,i)=>`<span class="pn" style="width:${(pw+.8).toFixed(2)}px;margin-left:${(-pw/2).toFixed(2)}px;transform:rotateY(${i*360/N}deg) translateZ(${r.toFixed(1)}px)"><span class="rl" style="width:${L.toFixed(0)}px;left:${(-i*pw).toFixed(2)}px">${words}</span></span>`).join('')}</span>`;
+  ring.classList.remove('on'); card.querySelector('.p3').append(ring); requestAnimationFrame(()=>ring.classList.add('on'));
+}
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+if(!fine) field.querySelector('.fhead p').textContent = 'Ketuk foto untuk membuka albumnya.';
+const cur = $('cur');
+if(fine){
+  addEventListener('pointermove', e => { cur.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; });
+  field.addEventListener('pointerenter', () => cur.classList.add('in')); field.addEventListener('pointerleave', () => { if(!al.classList.contains('on')) cur.classList.remove('in'); });
+  field.addEventListener('pointerover', e => { const c = e.target.closest('.pc'); if(c && !c.contains(ring)){ wrapRing(c); cur.classList.add('big'); } });
+  field.addEventListener('pointerout', e => { const c = e.target.closest('.pc'); if(c && !c.contains(e.relatedTarget)){ ring.classList.remove('on'); cur.classList.remove('big'); setTimeout(()=>{ if(!ring.classList.contains('on')) ring.remove(); }, 350); } });
+}
+field.addEventListener('focusin', e => { const c = e.target.closest('.pc'); if(c) wrapRing(c); });
+field.addEventListener('click', e => { const c = e.target.closest('.pc'); if(c) openAlbum(+c.dataset.a, c.querySelector('.pci')); });
+
+/* loader: script counter 1 → 100, star, curved wipe */
+let loaded = false;
+function runLoader(){
+  if(loaded) return; loaded = true; if(reduced) return;
+  const L = $('loader'), n = $('cnt'), t0 = performance.now(), D = 1700;
+  L.classList.add('on');
+  const step = t => { const p = Math.min(1, (t - t0) / D); n.textContent = Math.max(1, Math.round((1 - Math.pow(1 - p, 3)) * 100));
+    if(p < 1) requestAnimationFrame(step); else { setTimeout(()=>L.classList.add('out'), 350); setTimeout(()=>L.classList.remove('on','out'), 1450); } };
+  requestAnimationFrame(step);
+}
+
+/* album view */
+let curA = 0, rafId = 0, hold = false, holdT = 0;
+function setOn(el){ row.querySelectorAll('.ai.on').forEach(x => x.classList.remove('on')); el.classList.add('on'); }
+function openAlbum(i, fromEl){
+  curA = i; const a = albums[i];
+  al.style.background = `linear-gradient(180deg,${a.bg.join(',')})`;
+  $('atitle').textContent = a.t; $('ameta').textContent = `${a.m} · 7 foto · Grovy Graduation`;
+  const s = `<span>${esc(a.mq)}</span>`; $('amq').innerHTML = s.repeat(4);
+  const items = Array.from({length:7},(_,j)=>`<div class="ai${j===1?' on':''}" tabindex="0">${art(a.kinds[j % a.kinds.length], VAR[(j+i) % VAR.length])}</div>`).join('');
+  row.innerHTML = items + items.replace(/ on"/g,'"').replace(/tabindex="0"/g,'tabindex="-1" aria-hidden="true"');
+  if(fromEl && !reduced){
+    const r = fromEl.getBoundingClientRect(), fl = document.createElement('div'); fl.className = 'flyer'; fl.innerHTML = fromEl.innerHTML;
+    Object.assign(fl.style, {left:r.left+'px', top:r.top+'px', width:r.width+'px', height:r.height+'px'}); document.body.append(fl);
+    const dx = innerWidth/2 - (r.left + r.width/2), dy = innerHeight/2 - (r.top + r.height/2), sc = Math.min(2.4, innerHeight * .48 / r.height);
+    fl.animate([{transform:'none', boxShadow:'0 0 0 0 rgba(227,38,63,0)'},{transform:`translate(${dx}px,${dy}px) scale(${sc})`, boxShadow:'0 0 140px 50px rgba(227,38,63,.65)'}], {duration:560, easing:'cubic-bezier(.65,0,.2,1)', fill:'forwards'});
+    setTimeout(()=>{ show(); setTimeout(()=>fl.remove(), 500); }, 500);
+  } else show();
+}
+function show(){ cur.classList.add('in'); cur.classList.remove('big'); al.classList.remove('leaving'); al.classList.add('on'); document.body.style.overflow = 'hidden'; row.scrollLeft = 0; $('aback').focus({preventScroll:true}); cancelAnimationFrame(rafId); if(!reduced) rafId = requestAnimationFrame(drift); }
+function closeAlbum(){ if(!al.classList.contains('on')) return; cancelAnimationFrame(rafId); al.classList.add('leaving');
+  setTimeout(()=>{ al.classList.remove('on','leaving'); document.body.style.overflow = ''; cur.classList.remove('in'); }, 420); }
+function drift(){ if(!hold){ row.scrollLeft += .5; const half = row.scrollWidth / 2; if(row.scrollLeft >= half) row.scrollLeft -= half; } rafId = requestAnimationFrame(drift); }
+const pause = ms => { hold = true; clearTimeout(holdT); if(ms) holdT = setTimeout(()=>hold = false, ms); };
+row.addEventListener('pointerenter', () => pause(0)); row.addEventListener('pointerleave', () => { hold = false; });
+row.addEventListener('pointerdown', () => pause(3500));
+row.addEventListener('pointerover', e => { const it = e.target.closest('.ai'); if(it && fine) setOn(it); });
+row.addEventListener('click', e => { const it = e.target.closest('.ai'); if(it) setOn(it); });
+row.addEventListener('focusin', e => { const it = e.target.closest('.ai'); if(it) setOn(it); });
+row.addEventListener('wheel', e => { if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){ row.scrollLeft += e.deltaY; e.preventDefault(); } }, {passive:false});
+const nudge = dir => { pause(3500); row.scrollBy({left: dir * row.querySelector('.ai').offsetWidth * 1.1, behavior:'smooth'}); };
+$('aprev').onclick = () => nudge(-1); $('anext').onclick = () => nudge(1);
+$('aback').onclick = closeAlbum;
+$('asame').addEventListener('click', () => { $('paket').value = albums[curA].pk; calc(); closeAlbum(); });
+addEventListener('keydown', e => { if(!al.classList.contains('on')) return;
+  if(e.key === 'Escape') closeAlbum(); if(e.key === 'ArrowLeft') nudge(-1); if(e.key === 'ArrowRight') nudge(1); });
+
+/* ---------- pricing (Pricelist Juli 2026) ---------- */
+const plans = [
+  {id:'basic',name:'Basic Package',sub:'Personal portrait session',price:250000,items:['Durasi 30 menit','15 foto edit','Unlimited photo','Hanya foto personal, tanpa keluarga','Semua file mentahan JPG']},
+  {id:'regular',name:'Regular Package',sub:'Personal & family session',price:350000,items:['Durasi 60 menit','30 foto edit','Unlimited photo','Foto personal & family','Semua file mentahan JPG']},
+  {id:'premium',name:'Premium Package',sub:'Graduation premium session',price:400000,items:['Durasi 60 menit','50 foto edit','Personal, family & with bestie','Unlimited photo','Semua file mentahan JPG']},
+  {id:'couple',name:'Couple Graduation',sub:'2 wisudawan, tanpa keluarga',price:750000,items:['Sesi foto 2 jam','Full couple & personal','Lokasi di kampus','90 foto edit','Semua file via Google Drive']},
+  {id:'exc-iphone',name:'Exclusive Package',sub:'Photo + video iPhone',price:600000,items:['Durasi 90 menit','80 foto edit','Personal, family & bestie','Unlimited photo','Semua file mentahan JPG','1 video recap iPhone 40–50 detik']},
+  {id:'exc-cine',name:'Exclusive Package',sub:'Photo + video cinematic',price:900000,items:['Durasi 2 jam','100 foto edit','Personal, family & bestie','Unlimited photo','Semua file mentahan JPG','1 video cinematic (kamera) 1 menit']},
+  {id:'grup-reg',name:'Reguler Foto Grup',sub:'Grup 3–5 orang',price:470000,from:1,max:5,items:['Durasi 1 jam','Maks. 5 wisudawan','30 foto edit','Unlimited photo','Semua file JPG via Google Drive','Tambah wisudawan Rp 100.000/orang']},
+  {id:'grup-exc',name:'Exclusive Foto Grup',sub:'Grup 6–10 orang',price:600000,from:1,max:10,items:['Durasi 2 jam','Maks. 10 wisudawan','60 foto edit','Unlimited photo','Semua file JPG via Google Drive','Tambah wisudawan Rp 100.000/orang']}
+];
+const ADD_GRAD = 100000;
+const terms = ['Booking maksimal H-5 sebelum hari H sesi foto (lebih dari itu disesuaikan dengan fotografer).','DP 30% untuk konfirmasi jadwal (non-refundable jika batal mendadak).','Sisa pembayaran dilakukan setelah sesi foto selesai.','Semua foto mentahan JPG dikirim maksimal H+1 setelah sesi.','Hasil edit dikirim maksimal H+3 via Google Drive.','Perubahan jadwal maksimal H-3 dan disesuaikan dengan ketersediaan fotografer.','Klien wajib hadir tepat waktu sesuai jadwal yang disepakati.'];
+$('plans').innerHTML = plans.map(p=>`<div class="plan"><div><h3>${p.name}</h3><p class="sub">${p.sub}</p></div>
+  <div class="pr">${p.from?'<small>mulai </small>':''}${rp(p.price)}</div><ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+  <a class="btn" href="#booking" data-plan="${p.id}">Pilih paket</a></div>`).join('');
+$('terms').innerHTML = terms.map(t=>`<li>${t}</li>`).join('');
+$('plans').addEventListener('click', e => { const b = e.target.closest('[data-plan]'); if(b){ $('paket').value = b.dataset.plan; calc(); } });
+
+/* ---------- booking ---------- */
+const form = $('form');
+$('paket').innerHTML = plans.map(p=>`<option value="${p.id}">${p.name} (${p.sub}) — ${p.from?'mulai ':''}${rp(p.price)}</option>`).join('');
+$('tgl').min = new Date().toISOString().slice(0,10);
+function calc(){
+  const p = plans.find(x=>x.id===$('paket').value) || plans[0];
+  const n = Math.max(1, +$('org').value || 1), extra = p.max ? Math.max(0, n - p.max) : 0;
+  const lines = [[`${p.name} · ${p.sub}`, p.price]];
+  if(extra) lines.push([`${extra} wisudawan tambahan`, extra*ADD_GRAD]);
+  const total = lines.reduce((s,l)=>s+l[1],0);
+  $('rows').innerHTML = lines.map(l=>`<div class="row"><span>${esc(l[0])}</span><span>${rp(l[1])}</span></div>`).join('');
+  $('total').textContent = rp(total); $('dp').textContent = rp(total*.3);
+  return {p,n,total};
+}
+form.addEventListener('input', () => { calc(); try{ localStorage.setItem('grovy-draft', JSON.stringify(Object.fromEntries(new FormData(form)))); }catch(e){} });
+try{ const d = JSON.parse(localStorage.getItem('grovy-draft')||'{}'); for(const k in d){ if(form.elements[k] && !(k==='paket' && !plans.some(p=>p.id===d[k]))) form.elements[k].value = d[k]; } }catch(e){}
+calc();
+form.addEventListener('submit', e => {
+  e.preventDefault(); let bad = null;
+  form.querySelectorAll('[required]').forEach(f => { const ok = f.value.trim() !== ''; f.classList.toggle('err', !ok); if(!ok && !bad) bad = f; });
+  if(bad){ bad.focus(); return; }
+  const {p,n,total} = calc(), v = k => form.elements[k].value.trim();
+  const tgl = new Date(v('tgl')+'T00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const msg = `Halo Grovy Graduation! Saya mau booking foto wisuda:\n\nNama: ${v('nama')}\nNo. WA: ${v('wa')}\nKampus: ${v('kampus')}\nTanggal: ${tgl}\nJam: ${v('jam')}\nLokasi: ${v('lok')}\nPaket: ${p.name} (${p.sub})\nJumlah orang: ${n}\nEstimasi: ${rp(total)} (DP 30% ${rp(total*.3)})\nCatatan: ${v('cat')||'-'}`;
+  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  $('msg').textContent = msg; $('walink').href = url;
+  try{ window.open(url, '_blank', 'noopener'); }catch(err){}
+  form.style.display = 'none'; $('done').classList.add('on'); $('done').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('edit').onclick = () => { $('done').classList.remove('on'); form.style.display = ''; };
+$('copy').onclick = async () => { const b = $('copy');
+  try{ await navigator.clipboard.writeText($('msg').textContent); b.textContent = 'Tersalin ✓'; }
+  catch(e){ const r = document.createRange(); r.selectNodeContents($('msg')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Tekan Ctrl/⌘+C'; }
+  setTimeout(()=>b.textContent='Salin detail', 2000); };
+
+/* ---------- routing ---------- */
+const views = ['home','galeri','harga','booking'];
+function route(){
+  const h = location.hash.slice(1), v = views.includes(h) ? h : 'home';
+  views.forEach(x => $('v-'+x).classList.toggle('on', x===v));
+  document.querySelectorAll('.links a').forEach(a => a.getAttribute('href')==='#'+v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  document.body.classList.toggle('curon', fine && v==='galeri');
+  if(v==='galeri') runLoader();
+  closeAlbum();
+  scrollTo(0,0);
+}
+addEventListener('hashchange', route); route();
+}
+</script>
+</body>
+</html>
